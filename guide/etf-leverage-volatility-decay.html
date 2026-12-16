@@ -1,0 +1,30 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>레버리지 ETF가 횡보장에서 녹는 이유 (음의 복리 원리) | 데이앤나잇 ETF</title><meta name="description" content="레버리지 ETF는 하루 수익률만 2배·3배로 따라가서 횡보장에서 손실이 쌓여요. ±3%가 60거래일 반복될 때 1x·2x·3x 결과를 숫자로 비교해요."><link rel="canonical" href="https://daynnightetf.com/guide/etf-leverage-volatility-decay.html">
+<meta property="og:type" content="article"><meta property="og:title" content="레버리지 ETF가 횡보장에서 녹는 이유 (음의 복리 원리)"><meta property="og:description" content="레버리지 ETF는 하루 수익률만 2배·3배로 따라가서 횡보장에서 손실이 쌓여요. ±3%가 60거래일 반복될 때 1x·2x·3x 결과를 숫자로 비교해요."><meta property="og:image" content="https://daynnightetf.com/og.png"><meta property="og:url" content="https://daynnightetf.com/guide/etf-leverage-volatility-decay.html"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg"><meta name="theme-color" content="#0f1115">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "레버리지 ETF가 횡보장에서 녹는 이유 (음의 복리 원리)", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "데이앤나잇 ETF"}, "publisher": {"@type": "Organization", "name": "데이앤나잇 ETF"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "레버리지 ETF는 왜 횡보장에서 손해를 봐요?", "acceptedAnswer": {"@type": "Answer", "text": "하루 수익률의 배수를 매일 새로 맞추기 때문에, 오르내림이 반복되면 등락폭의 제곱에 비례하는 손실이 배수의 제곱만큼 커져서 쌓여요."}}, {"@type": "Question", "name": "±3% 등락이 반복되면 얼마나 손해예요?", "acceptedAnswer": {"@type": "Answer", "text": "60거래일 반복 시 이론상 원지수는 약 −2.7%, 2배는 약 −10.3%, 3배는 약 −21.6%예요(보수 제외)."}}, {"@type": "Question", "name": "인버스 ETF도 음의 복리가 생기나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 인버스도 매일 배수를 다시 맞추기 때문에 횡보장에서는 같은 원리로 손실이 쌓여요."}}]}</script>
+<style>:root{--bg:#0f1115;--card:#181b22;--line:#262a33;--ink:#eef0f4;--mute:#8a919e;--up:#ff5a5f;--down:#4e8cff;--acc:#f5c542}
+*{box-sizing:border-box}body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;padding:18px}
+a{color:var(--acc);text-decoration:none}.top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}.top img{width:24px;height:24px;border-radius:6px}
+h1{font-size:25px;line-height:1.35;margin:22px 0 6px;letter-spacing:-.4px}h2{font-size:19px;margin:30px 0 8px}.sub{color:var(--mute);font-size:13px}
+p,li{color:#d6dae2}.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:16px 0}
+.cta{display:block;text-align:center;background:var(--acc);color:#111;font-weight:800;border-radius:14px;padding:14px;margin:26px 0 10px}
+code{background:#1f232b;padding:1px 6px;border-radius:6px;font-size:14px}.note{color:var(--mute);font-size:12.5px;margin-top:26px}</style></head><body>
+<a class="top" href="/"><img src="/icon.svg" alt="">데이앤나잇 ETF</a>
+<h1>레버리지 ETF가 횡보장에서 녹는 이유 (음의 복리 원리)</h1><div class="sub">2026년 12월 16일 업데이트 · 데이앤나잇 ETF 가이드</div>
+<p>지수가 제자리인데 레버리지 ETF는 왜 손실이 날까요? 답은 <b>'하루' 수익률</b>만 배수로 따라간다는 구조에 있어요.</p>
+<h2>일일 수익률 추종 구조</h2>
+<div class="box">100원에서 +10% → 110원, 다음 날 −10% → <b>99원</b> (−1%)<br>2배 ETF: +20% → 120원, −20% → <b>96원</b> (−4%)<br>3배 ETF: +30% → 130원, −30% → <b>91원</b> (−9%)</div>
+<p>같은 비율로 오르고 내리면 원지수도 조금 손해를 보는데, 레버리지는 그 손해가 훨씬 커요. 하루 등락폭이 s일 때 하루 오르고 하루 내리면 1배는 s², 2배는 (2s)² = 4s², 3배는 9s²만큼 줄어요. <b>배수의 제곱</b>으로 손실 속도가 커지는 거예요.</p>
+<h2>±3%가 60거래일 반복되면</h2>
+<div class="box">원지수(1x): <b>-2.7%</b><br>2배 레버리지: <b>-10.3%</b><br>3배 레버리지: <b>-21.7%</b><br><span style="color:var(--mute);font-size:13px">하루 +3%, 다음 날 −3%를 30번 반복한 이론치, 보수 제외</span></div>
+<p>원지수는 약 3개월 동안 2.7% 빠졌을 뿐인데 2배는 10% 넘게, 3배는 20% 넘게 녹아요. 여기에 레버리지 ETF의 높은 총보수까지 더해지면 차이는 더 커져요.</p>
+<h2>투자할 때 주의할 점</h2>
+<ul><li><b>단기 추세장</b>: 한 방향으로 꾸준히 움직이면 배수보다 더 크게 벌 수도 있어요.</li><li><b>장기 횡보장</b>: 변동성이 큰 박스권이 길어질수록 지수보다 크게 뒤처져요.</li><li><b>인버스도 마찬가지</b>: −1x, −2x 상품도 매일 배수를 다시 맞추기 때문에 같은 효과가 생겨요.</li><li>'언젠가 지수가 회복되면 본전'이라는 생각은 레버리지 ETF에는 맞지 않을 수 있어요.</li></ul>
+<h2>자주 묻는 질문</h2><div class='box'><b>Q. 레버리지 ETF는 왜 횡보장에서 손해를 봐요?</b><p style='margin:6px 0 0'>하루 수익률의 배수를 매일 새로 맞추기 때문에, 오르내림이 반복되면 등락폭의 제곱에 비례하는 손실이 배수의 제곱만큼 커져서 쌓여요.</p></div><div class='box'><b>Q. ±3% 등락이 반복되면 얼마나 손해예요?</b><p style='margin:6px 0 0'>60거래일 반복 시 이론상 원지수는 약 −2.7%, 2배는 약 −10.3%, 3배는 약 −21.6%예요(보수 제외).</p></div><div class='box'><b>Q. 인버스 ETF도 음의 복리가 생기나요?</b><p style='margin:6px 0 0'>네. 인버스도 매일 배수를 다시 맞추기 때문에 횡보장에서는 같은 원리로 손실이 쌓여요.</p></div>
+<a class="cta" href="/#decay">레버리지 음의 복리 직접 시뮬레이션하기 →</a>
+<p class="note">이 글은 정보 제공 목적이며 투자 권유·세무 자문이 아닙니다. 세율은 2026년 12월 현행 기준이며 법 개정에 따라 달라질 수 있습니다. · <a href="/guide/domestic-vs-direct/">국내 상장 미국 ETF vs 미국 직투</a> · <a href="/guide/covered-call/">커버드콜 ETF 원리</a> · <a href="/guide/leverage-decay/">레버리지 ETF 음의 복리</a> · <a href="/guide/">가이드 전체</a></p>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f0934915f4b34346a4547a9a602dbe5e"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

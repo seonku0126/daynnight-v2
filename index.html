@@ -210,7 +210,7 @@
     /* Tabs */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 16px;
     }
@@ -288,6 +288,13 @@
       padding: 20px;
     }
 
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(16px);
+  padding: 10px 16px; border-radius: 999px; background: rgba(15, 18, 30, .94);
+  border: 1px solid rgba(245, 197, 66, .45); color: var(--ink); font-size: 13px; font-weight: 700;
+  opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 50;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .card-head {
       display: flex;
       align-items: center;
@@ -885,6 +892,15 @@
         <span class="tab-title">물타기·평단가</span>
         <span class="tab-desc">추가매수·목표가</span>
       </button>
+<button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="dividend">
+  <span class="tab-title">월배당·분배금</span>
+  <span class="tab-desc">목표 월배당 역산</span>
+</button>
+<button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="decay">
+  <span class="tab-title">레버리지 끌림</span>
+  <span class="tab-desc">음의 복리 시뮬레이터</span>
+</button>
+
     </div>
 
     <!-- TAB 1: 환율·괴리율 시뮬레이터 -->
@@ -1336,6 +1352,144 @@
         </div>
       </div>
     </section>
+<!-- TAB 5: 월배당·분배금 현금흐름 -->
+<section id="panel-dividend" class="panel" role="tabpanel">
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">목표 월배당 조건</h2>
+        <button type="button" class="btn-ghost" id="div-reset">기본값</button>
+      </div>
+      <div class="field">
+        <label class="field-label" for="div-target"><span>목표 세후 월 분배금</span></label>
+        <div class="input-wrap">
+          <input id="div-target" class="input-box" type="number" min="10000" step="50000" value="500000">
+          <span class="unit">원</span>
+        </div>
+        <div class="chip-row" id="div-target-presets">
+          <button type="button" class="chip" data-val="300000">월 30만</button>
+          <button type="button" class="chip active" data-val="500000">월 50만</button>
+          <button type="button" class="chip" data-val="1000000">월 100만</button>
+          <button type="button" class="chip" data-val="2000000">월 200만</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="div-yield">
+          <span>연 분배율 (배당수익률)</span>
+          <span class="field-hint" id="div-yield-lbl">6.0%</span>
+        </label>
+        <div class="input-wrap">
+          <input id="div-yield" class="input-box" type="number" min="0.1" max="30" step="0.1" value="6.0">
+          <span class="unit">%</span>
+        </div>
+        <div class="chip-row" id="div-yield-presets">
+          <button type="button" class="chip" data-val="3.5">배당성장 3.5%</button>
+          <button type="button" class="chip active" data-val="6.0">고배당 6.0%</button>
+          <button type="button" class="chip" data-val="10.0">커버드콜 10%</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="div-account"><span>계좌·세율 기준</span></label>
+        <select id="div-account" class="select-box">
+          <option value="0.154">일반계좌 국내상장 ETF (배당소득세 15.4%)</option>
+          <option value="0.15">미국 직투 ETF (배당 원천징수 15%)</option>
+          <option value="0">ISA 중개형 비과세 한도 내 (0%)</option>
+          <option value="0.099">ISA 중개형 한도 초과분 (9.9% 분리과세)</option>
+          <option value="0.055">연금저축·IRP 연금수령 (5.5%)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">필요 투자금 · 현금흐름</h2>
+        <span class="pill-tag pill-acc" id="div-tax-badge">세율 15.4%</span>
+      </div>
+      <div class="result-hero">
+        <div class="result-label">목표 달성 시 필요한 예상 투자 원금</div>
+        <div class="result-big" id="div-needed">118,203,310원</div>
+        <div class="result-delta" id="div-summary"><span class="c-good">세후 월 500,000원 (연 6,000,000원)</span></div>
+      </div>
+      <div class="stat-list">
+        <div class="stat-row"><span class="k">세전 월 분배금</span><span class="v" id="div-gross-m">591,017원</span></div>
+        <div class="stat-row"><span class="k">월 예상 세금</span><span class="v c-up" id="div-tax-m">-91,017원</span></div>
+        <div class="stat-row"><span class="k">연간 세전 분배금</span><span class="v" id="div-gross-y">7,092,199원</span></div>
+        <div class="stat-row"><span class="k">연간 예상 세금</span><span class="v c-up" id="div-tax-y">-1,092,199원</span></div>
+      </div>
+      <div class="note-box">분배율과 주가가 일정하다고 가정한 단순 역산입니다. 실제 분배금은 운용 실적·환율·분배락에 따라 변동될 수 있습니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TAB 6: 레버리지 변동성 끌림(음의 복리) -->
+<section id="panel-decay" class="panel" role="tabpanel">
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">횡보장 등락 조건</h2>
+        <button type="button" class="btn-ghost" id="dec-reset">기본값</button>
+      </div>
+      <div class="field">
+        <label class="field-label" for="dec-init"><span>초기 투자금</span></label>
+        <div class="input-wrap">
+          <input id="dec-init" class="input-box" type="number" min="10000" step="1000000" value="10000000">
+          <span class="unit">원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="dec-swing">
+          <span>하루 등락폭 (+/− 교차 반복)</span>
+          <span class="field-hint" id="dec-swing-lbl">±3.0%</span>
+        </label>
+        <div class="input-wrap">
+          <input id="dec-swing" class="input-box" type="number" min="0.1" max="15" step="0.1" value="3.0">
+          <span class="unit">%</span>
+        </div>
+        <input id="dec-swing-range" class="range-slider" type="range" min="0.5" max="10" step="0.5" value="3" aria-label="일일 등락폭 조절">
+      </div>
+      <div class="field">
+        <label class="field-label" for="dec-days">
+          <span>반복 거래일 수</span>
+          <span class="field-hint" id="dec-days-lbl">60거래일 (약 3개월)</span>
+        </label>
+        <div class="input-wrap">
+          <input id="dec-days" class="input-box" type="number" min="2" max="250" step="2" value="60">
+          <span class="unit">일</span>
+        </div>
+        <input id="dec-days-range" class="range-slider" type="range" min="10" max="250" step="10" value="60" aria-label="거래일 수 조절">
+      </div>
+      <div class="field">
+        <div class="field-label"><span>레버리지 · 인버스 배수</span></div>
+        <div class="seg-group" id="dec-lev-group">
+          <button type="button" class="seg-btn active" data-val="2">2x</button>
+          <button type="button" class="seg-btn" data-val="3">3x</button>
+          <button type="button" class="seg-btn" data-val="-1">-1x</button>
+          <button type="button" class="seg-btn" data-val="-2">-2x</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">음의 복리 시뮬레이션 결과</h2>
+        <span class="pill-tag pill-down" id="dec-badge">2x · ±3.0%</span>
+      </div>
+      <div class="result-hero">
+        <div class="result-label">레버리지 ETF 예상 잔액 (보수 제외)</div>
+        <div class="result-big" id="dec-lev-val">8,974,475원</div>
+        <div class="result-delta" id="dec-lev-ret"><span class="c-down">-1,025,525원 (-10.26%)</span></div>
+      </div>
+      <div class="stat-list">
+        <div class="stat-row"><span class="k">원지수(1x) 동일 기간 잔액</span><span class="v" id="dec-base-val">9,733,477원 (-2.67%)</span></div>
+        <div class="stat-row"><span class="k">원지수 대비 추가 손실 (변동성 끌림)</span><span class="v c-down" id="dec-gap">-759,002원 (-7.59%p)</span></div>
+        <div class="stat-row"><span class="k">원금 회복에 필요한 상승률</span><span class="v c-acc" id="dec-recover">+11.43%</span></div>
+      </div>
+      <div class="note-box">하루 상승 후 다음 날 동일 비율로 하락하는 순수 횡보장을 가정한 이론치입니다. 배수가 높고 일일 변동성이 클수록 음의 복리 효과가 커집니다.</div>
+    </div>
+  </div>
+</section>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 
     <!-- Guide Banner -->
     <section class="guide-strip" aria-label="ETF 가이드 안내">
@@ -1392,22 +1546,150 @@
         fx: $('panel-fx'),
         tax: $('panel-tax'),
         compound: $('panel-compound'),
-        avg: $('panel-avg')
+        avg: $('panel-avg'),
+        dividend: $('panel-dividend'),
+        decay: $('panel-decay')
       };
 
-      tabBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = btn.dataset.tab;
-          tabBtns.forEach((b) => {
-            const on = b === btn;
-            b.classList.toggle('active', on);
-            b.setAttribute('aria-selected', on ? 'true' : 'false');
-          });
-          Object.keys(panels).forEach((k) => {
-            panels[k].classList.toggle('active', k === target);
-          });
-        });
-      });
+function activateTab(target, pushHash = true) {
+  if (!panels[target]) return;
+  tabBtns.forEach((b) => {
+    const on = b.dataset.tab === target;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  Object.keys(panels).forEach((k) => panels[k].classList.toggle('active', k === target));
+  if (pushHash && history.replaceState) {
+    history.replaceState(null, '', '#' + target);
+  }
+}
+tabBtns.forEach((btn) => btn.addEventListener('click', () => activateTab(btn.dataset.tab, true)));
+function syncHash() {
+  const h = location.hash.replace('#', '').trim();
+  if (panels[h]) activateTab(h, false);
+}
+window.addEventListener('hashchange', syncHash);
+syncHash();
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = $('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+function getCopyText(tab) {
+  if (tab === 'fx') return `[데이앤나잇 환율·괴리율] 추정가 ${$('fx-est-price').textContent} (${$('fx-est-delta').textContent.trim()}) | 괴리율 ${$('fx-disparity').textContent}`;
+  if (tab === 'tax') return `[데이앤나잇 세금비교] 세전 ${$('tax-total-gross').textContent} | 일반 ${$('tax-net-gen').textContent} / ISA ${$('tax-net-isa').textContent} / 연금 ${$('tax-net-pen').textContent}`;
+  if (tab === 'compound') return `[데이앤나잇 총보수·복리] ${$('cmp-years-lbl').textContent} 후 예상 ${$('cmp-final').textContent} (원금 ${$('cmp-principal').textContent}, 보수영향 ${$('cmp-fee-drag').textContent})`;
+  if (tab === 'avg') return `[데이앤나잇 평단가] 새 평단가 ${$('avg-new-price').textContent} (${$('avg-total-qty').textContent}) | 목표가 ${$('avg-target-price').textContent} (${$('avg-target-profit').textContent})`;
+  if (tab === 'dividend') return `[데이앤나잇 월배당] 목표 세후 월 ${fmtWon(num($('div-target'), 0))} → 필요 원금 ${$('div-needed').textContent} (${$('div-tax-badge').textContent})`;
+  if (tab === 'decay') return `[데이앤나잇 레버리지 끌림] ${$('dec-badge').textContent} ${$('dec-days-lbl').textContent} → ${$('dec-lev-val').textContent} (1x 대비 ${$('dec-gap').textContent})`;
+  return '';
+}
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast('계산 결과를 복사했습니다'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+Object.entries(panels).forEach(([key, panel]) => {
+  const head = panel.querySelector('.card:last-child .card-head');
+  if (!head) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn-ghost';
+  btn.textContent = '결과 복사';
+  btn.addEventListener('click', () => {
+    const text = getCopyText(key) + ' — https://daynnightetf.com/#' + key;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast('계산 결과를 복사했습니다')).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  });
+  head.appendChild(btn);
+});
+
+function calcDividend() {
+  const targetM = Math.max(0, num($('div-target'), 0));
+  const yld = Math.max(0.01, num($('div-yield'), 6));
+  const taxRate = parseFloat($('div-account').value) || 0;
+  $('div-yield-lbl').textContent = `${yld.toFixed(1)}%`;
+  $('div-tax-badge').textContent = `세율 ${(taxRate * 100).toFixed(1)}%`;
+  const grossM = targetM / (1 - taxRate);
+  const grossY = grossM * 12;
+  const needed = grossY / (yld / 100);
+  const taxM = grossM - targetM;
+  const taxY = grossY - targetM * 12;
+  $('div-needed').textContent = fmtWon(needed);$('div-summary').innerHTML = `<span class="c-good">세후 월 ${fmtWon(targetM)} (연 ${fmtWon(targetM * 12)})</span>`;
+  $('div-gross-m').textContent = fmtWon(grossM);$('div-tax-m').textContent = taxM > 0 ? `-${fmtWon(taxM)}` : '0원';
+  $('div-gross-y').textContent = fmtWon(grossY);$('div-tax-y').textContent = taxY > 0 ? `-${fmtWon(taxY)}` : '0원';
+}
+['div-target', 'div-yield', 'div-account'].forEach((id) => {
+  $(id).addEventListener('input', calcDividend);$(id).addEventListener('change', calcDividend);
+});
+$('div-target-presets').querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => {$('div-target').value = c.dataset.val;
+  $('div-target-presets').querySelectorAll('.chip').forEach((x) => x.classList.toggle('active', x === c));
+  calcDividend();
+}));
+$('div-yield-presets').querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => {$('div-yield').value = c.dataset.val;
+  $('div-yield-presets').querySelectorAll('.chip').forEach((x) => x.classList.toggle('active', x === c));
+  calcDividend();
+}));
+$('div-reset').addEventListener('click', () => {$('div-target').value = 500000; $('div-yield').value = 6.0; $('div-account').value = '0.154';
+  $('div-target-presets').querySelectorAll('.chip').forEach((x) => x.classList.toggle('active', x.dataset.val === '500000'));$('div-yield-presets').querySelectorAll('.chip').forEach((x) => x.classList.toggle('active', x.dataset.val === '6.0'));
+  calcDividend();
+});
+
+const decState = { lev: 2 };
+function calcDecay() {
+  const init = Math.max(0, num($('dec-init'), 0));
+  const swing = Math.max(0, num($('dec-swing'), 3));
+  const days = Math.max(2, Math.min(250, Math.round(num($('dec-days'), 60))));
+  const s = swing / 100;
+  const pairs = Math.floor(days / 2);
+  const rem = days % 2;
+  let f1 = Math.pow(Math.max(0, (1 + s) * (1 - s)), pairs);
+  let fL = Math.pow(Math.max(0, (1 + decState.lev * s) * (1 - decState.lev * s)), pairs);
+  if (rem === 1) {
+    f1 *= (1 + s);
+    fL *= Math.max(0, 1 + decState.lev * s);
+  }
+  const val1 = init * f1;
+  const valL = init * fL;
+  const ret1 = (f1 - 1) * 100;
+  const retL = (fL - 1) * 100;
+  const gapWon = valL - val1;
+  const gapPct = retL - ret1;
+  const recover = fL > 0 && fL < 1 ? ((1 / fL) - 1) * 100 : 0;
+
+  $('dec-swing-lbl').textContent = `±${swing.toFixed(1)}%`;
+  $('dec-days-lbl').textContent = `${days}거래일 (약 ${Math.max(1, Math.round(days / 20))}개월)`;
+  $('dec-badge').textContent = `${decState.lev}x · ±${swing.toFixed(1)}%`;
+  $('dec-lev-val').textContent = fmtWon(valL);$('dec-lev-ret').innerHTML = `<span class="${signClass(valL - init)}">${fmtSignedWon(valL - init)} (${fmtSignedPct(retL)})</span>`;
+  $('dec-base-val').textContent = `${fmtWon(val1)} (${fmtSignedPct(ret1)})`;
+  $('dec-gap').textContent = `${fmtSignedWon(gapWon)} (${gapPct >= 0 ? '+' : ''}${gapPct.toFixed(2)}%p)`;
+  $('dec-recover').textContent = recover > 0 ? `+${recover.toFixed(2)}%` : '원금 이상';
+}
+$('dec-swing').addEventListener('input', () => {$('dec-swing-range').value = Math.min(10, Math.max(0.5, num($('dec-swing'), 3))); calcDecay(); });$('dec-swing-range').addEventListener('input', () => { $('dec-swing').value =$('dec-swing-range').value; calcDecay(); });
+$('dec-days').addEventListener('input', () => {$('dec-days-range').value = Math.min(250, Math.max(10, num($('dec-days'), 60))); calcDecay(); });$('dec-days-range').addEventListener('input', () => { $('dec-days').value =$('dec-days-range').value; calcDecay(); });
+$('dec-init').addEventListener('input', calcDecay);$('dec-lev-group').querySelectorAll('.seg-btn').forEach((b) => b.addEventListener('click', () => {
+  decState.lev = parseInt(b.dataset.val, 10);
+  $('dec-lev-group').querySelectorAll('.seg-btn').forEach((x) => x.classList.toggle('active', x === b));
+  calcDecay();
+}));
+$('dec-reset').addEventListener('click', () => {$('dec-init').value = 10000000; $('dec-swing').value = 3.0; $('dec-swing-range').value = 3;
+  $('dec-days').value = 60; $('dec-days-range').value = 60; decState.lev = 2;
+  $('dec-lev-group').querySelectorAll('.seg-btn').forEach((x) => x.classList.toggle('active', x.dataset.val === '2'));
+  calcDecay();
+});
+calcDividend();
+calcDecay();
 
       /* ===== TAB 1: 환율·괴리율 ===== */
       const fxState = { lev: 1, hedge: 'uh' };
